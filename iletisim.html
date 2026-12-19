@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gezgin Defteri | İletişim</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <!-- Önbellekten etkilenmeyen, kesin çalışan Koyu Tema stilleri -->
+  <style>
+    body.dark-theme {
+      background: #0d1520 !important;
+      color: #eef3f7 !important;
+    }
+    body.dark-theme header nav.navbar {
+      background-color: #111b29 !important;
+      border-bottom: 2px solid rgba(94, 163, 196, 0.25) !important;
+    }
+    body.dark-theme .card,
+    body.dark-theme .dropdown-menu {
+      background-color: #152130 !important;
+      color: #eef3f7 !important;
+      border: 1px solid rgba(94, 163, 196, 0.22) !important;
+    }
+    body.dark-theme h1,
+    body.dark-theme h2,
+    body.dark-theme h5,
+    body.dark-theme label,
+    body.dark-theme .nav-link,
+    body.dark-theme .dropdown-item,
+    body.dark-theme .brand-title {
+      color: #eef3f7 !important;
+    }
+    body.dark-theme .text-muted,
+    body.dark-theme .brand-subtitle {
+      color: #a6b7c9 !important;
+    }
+    body.dark-theme .form-control {
+      background-color: #0d1520 !important;
+      color: #eef3f7 !important;
+      border-color: rgba(94, 163, 196, 0.35) !important;
+    }
+    body.dark-theme #theme-toggle-btn {
+      background-color: #1d2d40 !important;
+      color: #5ea3c4 !important;
+      border-color: #5ea3c4 !important;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="index.html">
+                    <span class="brand-icon-box">
+                        <i class="fa-solid fa-compass"></i>
+                    </span>
+        <span class="brand-text-group">
+                        <span class="brand-title">Gezgin <span class="brand-accent">Defteri</span></span>
+                        <span class="brand-subtitle">TÜRKİYE REHBERİ</span>
+                    </span>
+      </a>
+      <!-- Çizgili Hamburger Menü Butonu -->
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç">
+        <i class="fa-solid fa-bars fa-lg"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="anaMenu">
+        <ul class="navbar-nav mr-auto mt-3 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house mr-1"></i> Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkimizda.html"><i class="fa-solid fa-circle-info mr-1"></i> Hakkımızda</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="rotalarMenu" data-toggle="dropdown">
+              <i class="fa-solid fa-map-location-dot mr-1"></i> Rotalar
+            </a>
+            <div class="dropdown-menu" aria-labelledby="rotalarMenu">
+              <a class="dropdown-item" href="rotalar.html">Tüm Rotalar (15 Şehir)</a>
+              <a class="dropdown-item" href="rotalar.html#tarihi">Tarihi Yerler</a>
+              <a class="dropdown-item" href="rotalar.html#doga">Doğa Rotaları</a>
+              <a class="dropdown-item" href="rotalar.html#gastronomi">Gastronomi</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="rehber.html"><i class="fa-solid fa-book-open mr-1"></i> Gezi Rehberi</a></li>
+          <li class="nav-item active"><a class="nav-link" href="iletisim.html"><i class="fa-solid fa-envelope mr-1"></i> İletişim</a></li>
+        </ul>
+        <div class="mt-2 mt-lg-0">
+          <button id="theme-toggle-btn" type="button" class="btn btn-sm" onclick="window.temaDegistir()">
+            <i class="fa-solid fa-moon mr-1"></i> Koyu Tema
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+      <div class="card p-4 p-md-5 shadow-sm">
+        <h1 class="mb-2" style="color: var(--ana-renk);">İletişim & Üyelik Formu</h1>
+        <p class="text-muted mb-4">Görüş, öneri ve yeni rota paylaşımlarınız için formu eksiksiz doldurabilirsiniz.</p>
+
+        <form id="iletisimForm">
+          <div class="form-group">
+            <label for="adSoyad">Ad Soyad:</label>
+            <input type="text" class="form-control" id="adSoyad" placeholder="Adınız ve Soyadınız" required>
+          </div>
+          <div class="form-group">
+            <label for="email">E-posta Adresi:</label>
+            <input type="email" class="form-control" id="email" placeholder="ornek@gezgindefteri.com" required>
+          </div>
+          <div class="form-group">
+            <label for="sifre">Şifre (6-12 Karakter):</label>
+            <input type="password" class="form-control" id="sifre" placeholder="Şifreniz" minlength="6" maxlength="12" required>
+          </div>
+          <div class="form-group">
+            <label for="mesaj">Mesajınız / Rota Öneriniz:</label>
+            <textarea class="form-control" id="mesaj" rows="4" placeholder="Paylaşmak istediğiniz notlar..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block mt-3">
+            <i class="fa-regular fa-paper-plane mr-1"></i> Gönder
+          </button>
+        </form>
+
+        <div id="form-sonuc" class="alert alert-success mt-3" style="display: none;">
+          Mesajınız başarıyla alındı! Teşekkür ederiz.
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="page-footer" class="text-center">
+  <div class="container">
+    <p class="mb-0">&copy; 2026 Gezgin Defteri | Tüm Hakları Saklıdır.</p>
+  </div>
+</footer>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="js/script.js?v=2"></script>
+<script>
+  window.temaDegistir = function () {
+    var isDark = document.body.classList.toggle("dark-theme");
+    localStorage.setItem("gezginTheme", isDark ? "dark" : "light");
+    var btn = document.getElementById("theme-toggle-btn");
+    if (btn) {
+      btn.innerHTML = isDark
+        ? '<i class="fa-solid fa-sun mr-1"></i> Açık Tema'
+        : '<i class="fa-solid fa-moon mr-1"></i> Koyu Tema';
+    }
+  };
+  if (localStorage.getItem("gezginTheme") === "dark") {
+    document.body.classList.add("dark-theme");
+    var b = document.getElementById("theme-toggle-btn");
+    if (b) b.innerHTML = '<i class="fa-solid fa-sun mr-1"></i> Açık Tema';
+  }
+
+  document.getElementById("iletisimForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("form-sonuc").style.display = "block";
+    this.reset();
+  });
+</script>
+</body>
+</html>

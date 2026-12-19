@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gezgin Defteri | Gezi Rehberi</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="index.html">
+                    <span class="brand-icon-box">
+                        <i class="fa-solid fa-compass"></i>
+                    </span>
+        <span class="brand-text-group">
+                        <span class="brand-title">Gezgin <span class="brand-accent">Defteri</span></span>
+                        <span class="brand-subtitle">TÜRKİYE REHBERİ</span>
+                    </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç">
+        <i class="fa-solid fa-bars fa-lg"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="anaMenu">
+        <ul class="navbar-nav mr-auto mt-3 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house mr-1"></i> Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkimizda.html"><i class="fa-solid fa-circle-info mr-1"></i> Hakkımızda</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="rotalarMenu" data-toggle="dropdown">
+              <i class="fa-solid fa-map-location-dot mr-1"></i> Rotalar
+            </a>
+            <div class="dropdown-menu" aria-labelledby="rotalarMenu">
+              <a class="dropdown-item" href="rotalar.html">Tüm Rotalar (15 Şehir)</a>
+              <a class="dropdown-item" href="rotalar.html#tarihi">Tarihi Yerler</a>
+              <a class="dropdown-item" href="rotalar.html#doga">Doğa Rotaları</a>
+              <a class="dropdown-item" href="rotalar.html#gastronomi">Gastronomi</a>
+            </div>
+          </li>
+          <li class="nav-item active"><a class="nav-link" href="rehber.html"><i class="fa-solid fa-book-open mr-1"></i> Gezi Rehberi</a></li>
+          <li class="nav-item"><a class="nav-link" href="iletisim.html"><i class="fa-solid fa-envelope mr-1"></i> İletişim</a></li>
+        </ul>
+        <div class="mt-2 mt-lg-0">
+          <button id="theme-toggle-btn" type="button" class="btn btn-sm" onclick="window.temaDegistir()">
+            <i class="fa-solid fa-moon mr-1"></i> Koyu Tema
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container my-5">
+  <div class="mb-4">
+    <h1 class="mb-2" style="color: var(--ana-renk);">Seyahat İpuçları ve Gezi Rehberi</h1>
+    <p class="text-muted lead">Yola çıkmadan önce bütçenizi, valizinizi ve zamanınızı en verimli şekilde yönetmeniz için hazırladığımız kapsamlı rehber.</p>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 p-4 shadow-sm">
+        <h4 class="mb-2" style="color: var(--ana-renk);">
+          <i class="fa-solid fa-suitcase-rolling mr-2" style="color: var(--ikincil-renk);"></i>Akıllı Valiz & Çanta
+        </h4>
+        <p class="text-muted small mb-3">Gereksiz ağırlık yerine kombinlenebilir parçalar seçin.</p>
+        <ul class="mb-0 pl-3">
+          <li class="mb-2">Mevsime uygun, katmanlı giyilebilen kıyafetler tercih edin.</li>
+          <li class="mb-2">Uzun yürüyüşler için mutlaka denenmiş, rahat bir ayakkabı alın.</li>
+          <li>Şarj aleti, powerbank ve küçük bir yağmurluğu çantanın üst gözüne koyun.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 p-4 shadow-sm">
+        <h4 class="mb-2" style="color: var(--ana-renk);">
+          <i class="fa-solid fa-wallet mr-2" style="color: var(--vurgu-renk);"></i>Bütçe Yönetimi
+        </h4>
+        <p class="text-muted small mb-3">Aynı şehirde çok daha ekonomik gezmenin yolları.</p>
+        <ul class="mb-0 pl-3">
+          <li class="mb-2">Otobüs ve tren biletlerinizi erken rezervasyonla alın.</li>
+          <li class="mb-2">Ulaşım için tek binişlik bilet yerine şehir içi kart edinin.</li>
+          <li>Öğle yemeklerini yerel esnaf lokantalarında tercih ederek tasarruf edin.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 p-4 shadow-sm">
+        <h4 class="mb-2" style="color: var(--ana-renk);">
+          <i class="fa-regular fa-clock mr-2" style="color: var(--ana-renk);"></i>Zaman Planlaması
+        </h4>
+        <p class="text-muted small mb-3">Şehirlerin tadını telaş etmeden çıkarın.</p>
+        <ul class="mb-0 pl-3">
+          <li class="mb-2">En yoğun müze ve tarihi yerleri sabah erken saatlere bırakın.</li>
+          <li class="mb-2">Birbirine yakın durakları aynı güne toplayarak yolda vakit kaybetmeyin.</li>
+          <li>Her gün için en az 1-2 saatlik serbest keşif ve dinlenme payı bırakın.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 p-4 shadow-sm">
+        <h4 class="mb-2" style="color: var(--ana-renk);">
+          <i class="fa-solid fa-id-card mr-2" style="color: var(--ikincil-renk);"></i>Pratik Belgeler & İndirimler
+        </h4>
+        <p class="text-muted small mb-3">Yola çıkmadan önce kontrol etmeniz gerekenler.</p>
+        <ul class="mb-0 pl-3">
+          <li class="mb-2">Müze ve ören yerleri için dijital MüzeKart edinerek ciddi tasarruf sağlayın.</li>
+          <li class="mb-2">Kimlik, öğrenci kartı ve rezervasyon bilgilerinizi çevrimdışı da saklayın.</li>
+          <li>Gideceğiniz şehrin çevrimdışı haritasını telefonunuza önceden indirin.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="page-footer" class="text-center">
+  <div class="container">
+    <p class="mb-0">&copy; 2026 Gezgin Defteri | Tüm Hakları Saklıdır.</p>
+  </div>
+</footer>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="js/script.js?v=2"></script>
+</body>
+</html>

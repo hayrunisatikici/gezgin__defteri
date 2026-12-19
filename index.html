@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gezgin Defteri | Türkiye Gezi Rehberi</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <!-- Önbellekten etkilenmeyen, kesin çalışan Koyu Tema stilleri -->
+  <style>
+    body.dark-theme {
+      background: #0d1520 !important;
+      color: #eef3f7 !important;
+    }
+    body.dark-theme header nav.navbar {
+      background-color: #111b29 !important;
+      border-bottom: 2px solid rgba(94, 163, 196, 0.25) !important;
+    }
+    body.dark-theme .card,
+    body.dark-theme .gezi-card,
+    body.dark-theme .stat-box,
+    body.dark-theme .modal-content,
+    body.dark-theme .dropdown-menu,
+    body.dark-theme .social-section {
+      background-color: #152130 !important;
+      color: #eef3f7 !important;
+      border-color: rgba(94, 163, 196, 0.22) !important;
+    }
+    body.dark-theme h1,
+    body.dark-theme h2,
+    body.dark-theme h3,
+    body.dark-theme h4,
+    body.dark-theme h5,
+    body.dark-theme h6,
+    body.dark-theme .nav-link,
+    body.dark-theme .dropdown-item,
+    body.dark-theme .brand-title {
+      color: #eef3f7 !important;
+    }
+    body.dark-theme .nav-link:hover,
+    body.dark-theme .nav-item.active .nav-link {
+      background-color: #1d2d40 !important;
+      color: #5ea3c4 !important;
+    }
+    body.dark-theme .dropdown-item:hover {
+      background-color: #2c7a7b !important;
+      color: #ffffff !important;
+    }
+    body.dark-theme .text-muted,
+    body.dark-theme .brand-subtitle {
+      color: #a6b7c9 !important;
+    }
+    body.dark-theme #theme-toggle-btn {
+      background-color: #1d2d40 !important;
+      color: #5ea3c4 !important;
+      border-color: #5ea3c4 !important;
+    }
+    body.dark-theme .navbar-toggler {
+      border-color: #5ea3c4 !important;
+      color: #5ea3c4 !important;
+      background-color: #1d2d40 !important;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="index.html">
+                    <span class="brand-icon-box">
+                        <i class="fa-solid fa-compass"></i>
+                    </span>
+        <span class="brand-text-group">
+                        <span class="brand-title">Gezgin <span class="brand-accent">Defteri</span></span>
+                        <span class="brand-subtitle">TÜRKİYE REHBERİ</span>
+                    </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç">
+        <i class="fa-solid fa-bars fa-lg"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="anaMenu">
+        <ul class="navbar-nav mr-auto mt-3 mt-lg-0">
+          <li class="nav-item active"><a class="nav-link" href="index.html"><i class="fa-solid fa-house mr-1"></i> Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkimizda.html"><i class="fa-solid fa-circle-info mr-1"></i> Hakkımızda</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="rotalarMenu" data-toggle="dropdown">
+              <i class="fa-solid fa-map-location-dot mr-1"></i> Rotalar
+            </a>
+            <div class="dropdown-menu" aria-labelledby="rotalarMenu">
+              <a class="dropdown-item" href="rotalar.html">Tüm Rotalar (15 Şehir)</a>
+              <a class="dropdown-item" href="rotalar.html#tarihi">Tarihi Yerler</a>
+              <a class="dropdown-item" href="rotalar.html#doga">Doğa Rotaları</a>
+              <a class="dropdown-item" href="rotalar.html#gastronomi">Gastronomi</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="rehber.html"><i class="fa-solid fa-book-open mr-1"></i> Gezi Rehberi</a></li>
+          <li class="nav-item"><a class="nav-link" href="iletisim.html"><i class="fa-solid fa-envelope mr-1"></i> İletişim</a></li>
+        </ul>
+        <div class="mt-2 mt-lg-0">
+          <button id="theme-toggle-btn" type="button" class="btn btn-sm" onclick="window.temaDegistir()">
+            <i class="fa-solid fa-moon mr-1"></i> Koyu Tema
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container my-4">
+
+  <!-- 1. Sinematik Slider -->
+  <section class="mb-5">
+    <div id="geziCarousel" class="carousel slide" data-ride="carousel">
+      <ol class="carousel-indicators">
+        <li data-target="#geziCarousel" data-slide-to="0" class="active"></li>
+        <li data-target="#geziCarousel" data-slide-to="1"></li>
+        <li data-target="#geziCarousel" data-slide-to="2"></li>
+      </ol>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=1200&q=85" class="d-block w-100" alt="İstanbul Boğazı">
+          <div class="carousel-caption d-none d-md-block">
+            <h3>Türkiye'yi Yeniden Keşfet</h3>
+            <p>Tarihten doğaya, gastronomi duraklarından saklı koylara özenle hazırlanmış 15 şehir rotası.</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?w=1200&q=85" class="d-block w-100" alt="Kapadokya Balonları">
+          <div class="carousel-caption d-none d-md-block">
+            <h3>Kapadokya'da Gün Doğumu</h3>
+            <p>Masalsı vadiler, yeraltı şehirleri ve unutulmaz seyahat anıları.</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1589561454226-796a8aa89b05?w=1200&q=85" class="d-block w-100" alt="Karadeniz Yaylaları">
+          <div class="carousel-caption d-none d-md-block">
+            <h3>Doğanın Kalbine Yolculuk</h3>
+            <p>Yeşilin her tonunu barındıran yaylalar, şelaleler ve huzurlu rotalar.</p>
+          </div>
+        </div>
+      </div>
+      <a class="carousel-control-prev" href="#geziCarousel" data-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </a>
+      <a class="carousel-control-next" href="#geziCarousel" data-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. Karşılama Banner'ı -->
+  <section id="hero-banner" class="text-center">
+    <h1 class="mb-2">Gezgin Defteri'ne Hoş Geldiniz</h1>
+    <p class="lead mb-4">15 şehir, yüzlerce tarihi ve doğal durak, yöresel lezzetler ve pratik seyahat ipuçları tek bir adreste.</p>
+    <div class="d-flex justify-content-center flex-wrap" style="gap: 12px;">
+      <button id="btn-begeni" type="button" class="btn btn-light text-dark">
+        <i class="fa-regular fa-thumbs-up mr-1"></i> Sitemizi Beğen (<span id="begeni-sayisi">128</span>)
+      </button>
+      <button type="button" class="btn btn-yesil" data-toggle="modal" data-target="#duyuruModal">
+        <i class="fa-solid fa-route mr-1"></i> Günün Önerilen Rotası
+      </button>
+      <a href="rotalar.html" class="btn btn-outline-light">
+        <i class="fa-regular fa-compass mr-1"></i> Tüm Rotaları Keşfet
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. Tıklanabilir İstatistik Kutuları -->
+  <section class="stats-flex">
+    <a href="rotalar.html" class="stat-box">
+      <h2>15 Şehir</h2>
+      <p>Detaylı Gezi Rehberi <i class="fa-solid fa-arrow-right ml-1"></i></p>
+    </a>
+    <a href="rotalar.html#tarihi" class="stat-box">
+      <h2>120+</h2>
+      <p>Tarihi & Doğal Durak <i class="fa-solid fa-arrow-right ml-1"></i></p>
+    </a>
+    <a href="rotalar.html#gastronomi" class="stat-box">
+      <h2>75+</h2>
+      <p>Yöresel Lezzet Önerisi <i class="fa-solid fa-arrow-right ml-1"></i></p>
+    </a>
+  </section>
+
+  <!-- 4. Öne Çıkan Rotalar -->
+  <section class="mb-5">
+    <div class="d-flex justify-content-between align-items-end mb-4 pb-2 border-bottom">
+      <h2 class="mb-0">Öne Çıkan Rotalar</h2>
+      <a href="rotalar.html" class="font-weight-bold" style="color: var(--ana-renk);">Tümünü Gör <i class="fa-solid fa-angle-right ml-1"></i></a>
+    </div>
+    <div class="row">
+      <article class="col-md-4 mb-4">
+        <div class="card gezi-card">
+          <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=800&q=80" alt="Edirne Selimiye Camii">
+          <div class="card-body">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge badge-ana">Tarihi</span>
+                <small class="text-muted font-weight-bold"><i class="fa-regular fa-clock mr-1"></i>1 - 2 Gün</small>
+              </div>
+              <h5 class="card-title">Edirne Kültür Turu</h5>
+              <p class="card-text">Selimiye Camii, Meriç Köprüsü ve tarihi çarşılarla dolu huzurlu bir kültür rotası.</p>
+            </div>
+            <a href="rotalar.html#tarihi" class="btn btn-primary btn-sm mt-3 align-self-start">Detayları Gör</a>
+          </div>
+        </div>
+      </article>
+      <article class="col-md-4 mb-4">
+        <div class="card gezi-card">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="Antalya Sahili">
+          <div class="card-body">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge badge-ikincil">Doğa</span>
+                <small class="text-muted font-weight-bold"><i class="fa-regular fa-clock mr-1"></i>3 - 4 Gün</small>
+              </div>
+              <h5 class="card-title">Antalya & Doğa Rotaları</h5>
+              <p class="card-text">Turkuaz kıyılar, Düden Şelaleleri ve antik kentlerle doğa ve denizin buluşması.</p>
+            </div>
+            <a href="rotalar.html#doga" class="btn btn-primary btn-sm mt-3 align-self-start">Detayları Gör</a>
+          </div>
+        </div>
+      </article>
+      <article class="col-md-4 mb-4">
+        <div class="card gezi-card">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80" alt="Gaziantep Lezzetleri">
+          <div class="card-body">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge badge-vurgu">Gastronomi</span>
+                <small class="text-muted font-weight-bold"><i class="fa-regular fa-clock mr-1"></i>2 Gün</small>
+              </div>
+              <h5 class="card-title">Gaziantep Lezzet Rotası</h5>
+              <p class="card-text">Zeugma Mozaik Müzesi, tarihi hanlar ve unutulmaz yöresel lezzet durakları.</p>
+            </div>
+            <a href="rotalar.html#gastronomi" class="btn btn-primary btn-sm mt-3 align-self-start">Detayları Gör</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Neden Gezgin Defteri? -->
+  <section class="mb-5">
+    <h2 class="mb-4 pb-2 border-bottom">Yolculuğunu Neden Burada Planlamalısın?</h2>
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 p-4 text-center shadow-sm">
+          <div class="mb-3" style="font-size: 2rem; color: var(--ana-renk);">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <h5 class="font-weight-bold">Düzenli & Sıralı Rotalar</h5>
+          <p class="text-muted small mb-0">Her şehir için gezilecek yerler mantıklı bir sırayla ve tahmini gezi süresiyle birlikte listelenir.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 p-4 text-center shadow-sm">
+          <div class="mb-3" style="font-size: 2rem; color: var(--ikincil-renk);">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h5 class="font-weight-bold">Gerçek Lezzet Durakları</h5>
+          <p class="text-muted small mb-0">Gittiğin şehirde ne yenir diye düşünmene gerek kalmaz; en meşhur yöresel tatlar elinin altında.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 p-4 text-center shadow-sm">
+          <div class="mb-3" style="font-size: 2rem; color: var(--vurgu-renk);">
+            <i class="fa-solid fa-suitcase-rolling"></i>
+          </div>
+          <h5 class="font-weight-bold">Pratik Seyahat Rehberi</h5>
+          <p class="text-muted small mb-0">Valiz hazırlığından bütçe yönetimine, yola çıkmadan bilmen gereken tüm ipuçları bir tık uzağında.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Mevsimine Göre Hızlı Öneriler -->
+  <section class="mb-5">
+    <div class="card p-4 p-md-5 shadow-sm" style="border-left: 6px solid var(--ana-renk);">
+      <h3 class="mb-3"><i class="fa-regular fa-calendar-check mr-2" style="color: var(--ana-renk);"></i>Mevsimine Göre Hızlı Öneriler</h3>
+      <div class="row">
+        <div class="col-sm-6 col-lg-3 mb-3 mb-lg-0">
+          <span class="badge badge-ikincil mb-2">İlkbahar</span>
+          <h6 class="font-weight-bold mb-1">Mardin & Gaziantep</h6>
+          <p class="small text-muted mb-0">Ne bunaltıcı sıcak ne soğuk; yürüyerek keşfetmek için ideal.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3 mb-3 mb-lg-0">
+          <span class="badge badge-vurgu mb-2">Yaz</span>
+          <h6 class="font-weight-bold mb-1">Muğla & Trabzon</h6>
+          <p class="small text-muted mb-0">Bir yanda Ege koyları, diğer yanda serin yaylalar.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3 mb-3 mb-sm-0">
+          <span class="badge badge-ana mb-2">Sonbahar</span>
+          <h6 class="font-weight-bold mb-1">Nevşehir & Edirne</h6>
+          <p class="small text-muted mb-0">Sarı yapraklar, sakin sokaklar ve yumuşak gün batımı ışığı.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <span class="badge badge-ikincil mb-2">Kış</span>
+          <h6 class="font-weight-bold mb-1">Erzurum & Bursa</h6>
+          <p class="small text-muted mb-0">Palandöken ve Uludağ'da kar keyfi ve sıcak lezzetler.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Sosyal Medya -->
+  <section class="social-section">
+    <h3 class="mb-2">Bizi Sosyal Medyada Takip Edin</h3>
+    <p class="text-muted mb-4">Yeni rotalar, seyahat vlogları ve fotoğraf kareleri için hesaplarımıza göz atın.</p>
+    <div class="social-row-top">
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link-btn social-instagram">
+        <i class="fa-brands fa-instagram"></i> Instagram · @gezgindefteri.tr
+      </a>
+      <a href="https://x.com" target="_blank" rel="noopener" class="social-link-btn social-x">
+        <i class="fa-brands fa-x-twitter"></i> X · @gezgindefteri
+      </a>
+    </div>
+    <div>
+      <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link-btn social-youtube">
+        <i class="fa-brands fa-youtube"></i> YouTube · Gezgin Defteri
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- Günün Önerilen Rotası Modalı -->
+<div class="modal fade" id="duyuruModal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-map-pin mr-2" style="color: var(--ana-renk);"></i>Günün Önerilen Rotası</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Bu hafta sonu için önerimiz: <strong>Mardin & Midyat!</strong></p>
+        <p class="mb-0">Taş konaklar, abbaralar, tarihi medreseler ve Mezopotamya gün batımı eşliğinde unutulmaz 2-3 gün geçirebilirsiniz.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+        <a href="rotalar.html#tarihi" class="btn btn-yesil">Rotalara Git</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="page-footer" class="text-center">
+  <div class="container">
+    <p class="mb-0">&copy; 2026 Gezgin Defteri | Tüm Hakları Saklıdır.</p>
+  </div>
+</footer>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="js/script.js?v=2"></script>
+
+<!-- %100 Garantili, Sekmeler Arası Senkronize Koyu Tema Kodu -->
+<script>
+  (function () {
+    function uygula(koyuMu) {
+      document.body.classList.toggle("dark-theme", koyuMu);
+      var btn = document.getElementById("theme-toggle-btn");
+      if (btn) {
+        btn.innerHTML = koyuMu
+          ? '<i class="fa-solid fa-sun mr-1"></i> Açık Tema'
+          : '<i class="fa-solid fa-moon mr-1"></i> Koyu Tema';
+      }
+    }
+
+    window.temaDegistir = function () {
+      var yeni = !document.body.classList.contains("dark-theme");
+      localStorage.setItem("gezginTheme", yeni ? "dark" : "light");
+      uygula(yeni);
+    };
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === "gezginTheme") uygula(e.newValue === "dark");
+    });
+
+    uygula(localStorage.getItem("gezginTheme") === "dark");
+  })();
+</script>
+</body>
+</html>

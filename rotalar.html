@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gezgin Defteri | Rotalar</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="index.html">
+                    <span class="brand-icon-box">
+                        <i class="fa-solid fa-compass"></i>
+                    </span>
+        <span class="brand-text-group">
+                        <span class="brand-title">Gezgin <span class="brand-accent">Defteri</span></span>
+                        <span class="brand-subtitle">TÜRKİYE REHBERİ</span>
+                    </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç">
+        <i class="fa-solid fa-bars fa-lg"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="anaMenu">
+        <ul class="navbar-nav mr-auto mt-3 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house mr-1"></i> Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkimizda.html"><i class="fa-solid fa-circle-info mr-1"></i> Hakkımızda</a></li>
+          <li class="nav-item dropdown active">
+            <a class="nav-link dropdown-toggle" href="#" id="rotalarMenu" data-toggle="dropdown">
+              <i class="fa-solid fa-map-location-dot mr-1"></i> Rotalar
+            </a>
+            <div class="dropdown-menu" aria-labelledby="rotalarMenu">
+              <a class="dropdown-item" href="rotalar.html">Tüm Rotalar (15 Şehir)</a>
+              <a class="dropdown-item" href="#tarihi">Tarihi Yerler</a>
+              <a class="dropdown-item" href="#doga">Doğa Rotaları</a>
+              <a class="dropdown-item" href="#gastronomi">Gastronomi</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="rehber.html"><i class="fa-solid fa-book-open mr-1"></i> Gezi Rehberi</a></li>
+          <li class="nav-item"><a class="nav-link" href="iletisim.html"><i class="fa-solid fa-envelope mr-1"></i> İletişim</a></li>
+        </ul>
+        <div class="mt-2 mt-lg-0">
+          <button id="theme-toggle-btn" type="button" class="btn btn-sm" onclick="temaDegistir()">
+            <i class="fa-solid fa-moon mr-1"></i> Koyu Tema
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container my-5">
+  <div class="mb-4">
+    <h1 class="mb-2">Türkiye Gezi Rotaları</h1>
+    <p class="text-muted">15 şehir, tarihçeleri, yöresel yemekleri, gezilecek yerleri ve önerilen gezi süreleriyle eksiksiz karşınızda.</p>
+  </div>
+
+  <div class="row mb-4 align-items-center">
+    <div class="col-md-7 mb-2 mb-md-0">
+      <button class="btn btn-warning active filter-btn mb-1" data-filter="all">Tümü (15)</button>
+      <button class="btn btn-outline-warning filter-btn mb-1" data-filter="tarihi" id="tarihi">Tarihi</button>
+      <button class="btn btn-outline-warning filter-btn mb-1" data-filter="doga" id="doga">Doğa</button>
+      <button class="btn btn-outline-warning filter-btn mb-1" data-filter="gastronomi" id="gastronomi">Gastronomi</button>
+    </div>
+    <div class="col-md-5 search-wrapper">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="rota-arama" class="form-control" placeholder="Şehir veya bölge ara (ör: Mardin, Bursa)...">
+    </div>
+  </div>
+
+  <div id="arama-uyari" class="alert alert-warning" style="display: none;">
+    Aradığınız kritere uygun rota bulunamadı.
+  </div>
+
+  <div class="row" id="rotalar-listesi"></div>
+</main>
+
+<!-- Şehir Detay Modalı -->
+<div class="modal fade" id="sehirDetayModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title" id="modalSehirAd"></h4>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalFoto" src="" alt="" class="img-fluid rounded mb-3 w-100" style="max-height: 320px; object-fit: cover;">
+        <h5 class="mb-2" style="color: var(--ana-renk);"><i class="fa-solid fa-landmark mr-2"></i>Tarihçe</h5>
+        <p id="modalTarih"></p>
+        <h5 class="mt-3 mb-2" style="color: var(--ana-renk);"><i class="fa-solid fa-utensils mr-2"></i>Yöresel Yemekler</h5>
+        <div id="modalYemekler" class="mb-3"></div>
+        <h5 class="mt-3 mb-2" style="color: var(--ana-renk);"><i class="fa-solid fa-location-dot mr-2"></i>Sırasıyla Gezilecek Yerler</h5>
+        <ul id="modalYerler" class="list-unstyled pl-2"></ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="page-footer" class="text-center">
+  <div class="container">
+    <p class="mb-0">&copy; 2026 Gezgin Defteri | Tüm Hakları Saklıdır.</p>
+  </div>
+</footer>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+  (function () {
+    var st = document.createElement("style");
+    st.textContent = "body.dark-theme{background:#0d1520!important;color:#eef3f7!important}body.dark-theme header nav.navbar{background:#111b29!important}body.dark-theme .card,body.dark-theme .gezi-card,body.dark-theme .dropdown-menu{background:#152130!important;color:#eef3f7!important}body.dark-theme h1,body.dark-theme h2,body.dark-theme h5,body.dark-theme .nav-link,body.dark-theme .dropdown-item,body.dark-theme .brand-title{color:#eef3f7!important}body.dark-theme .text-muted,body.dark-theme .brand-subtitle{color:#a6b7c9!important}body.dark-theme .form-control{background:#0d1520!important;color:#eef3f7!important}";
+    document.head.appendChild(st);
+    window.temaDegistir = function () {
+      var k = document.body.classList.toggle("dark-theme");
+      localStorage.setItem("gezginTheme", k ? "dark" : "light");
+      var b = document.getElementById("theme-toggle-btn");
+      if (b) b.innerHTML = k ? '<i class="fa-solid fa-sun mr-1"></i> Açık Tema' : '<i class="fa-solid fa-moon mr-1"></i> Koyu Tema';
+    };
+    if (localStorage.getItem("gezginTheme") === "dark") {
+      document.body.classList.add("dark-theme");
+      var b = document.getElementById("theme-toggle-btn");
+      if (b) b.innerHTML = '<i class="fa-solid fa-sun mr-1"></i> Açık Tema';
+    }
+  })();
+</script>
+<script src="js/script.js?v=2"></script>
+</body>
+</html>

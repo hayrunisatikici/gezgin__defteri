@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gezgin Defteri | Hakkımızda</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <!-- Önbellekten etkilenmeyen, kesin çalışan Koyu Tema stilleri -->
+  <style>
+    body.dark-theme {
+      background: #0d1520 !important;
+      color: #eef3f7 !important;
+    }
+    body.dark-theme header nav.navbar {
+      background-color: #111b29 !important;
+      border-bottom: 2px solid rgba(94, 163, 196, 0.25) !important;
+    }
+    body.dark-theme .card,
+    body.dark-theme .dropdown-menu {
+      background-color: #152130 !important;
+      color: #eef3f7 !important;
+      border: 1px solid rgba(94, 163, 196, 0.22) !important;
+    }
+    body.dark-theme h1,
+    body.dark-theme h2,
+    body.dark-theme h5,
+    body.dark-theme h6,
+    body.dark-theme .nav-link,
+    body.dark-theme .dropdown-item,
+    body.dark-theme .brand-title {
+      color: #eef3f7 !important;
+    }
+    body.dark-theme .text-muted,
+    body.dark-theme .brand-subtitle {
+      color: #a6b7c9 !important;
+    }
+    body.dark-theme #theme-toggle-btn {
+      background-color: #1d2d40 !important;
+      color: #5ea3c4 !important;
+      border-color: #5ea3c4 !important;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="index.html">
+                    <span class="brand-icon-box">
+                        <i class="fa-solid fa-compass"></i>
+                    </span>
+        <span class="brand-text-group">
+                        <span class="brand-title">Gezgin <span class="brand-accent">Defteri</span></span>
+                        <span class="brand-subtitle">TÜRKİYE REHBERİ</span>
+                    </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç">
+        <i class="fa-solid fa-bars fa-lg"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="anaMenu">
+        <ul class="navbar-nav mr-auto mt-3 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house mr-1"></i> Ana Sayfa</a></li>
+          <li class="nav-item active"><a class="nav-link" href="hakkimizda.html"><i class="fa-solid fa-circle-info mr-1"></i> Hakkımızda</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="rotalarMenu" data-toggle="dropdown">
+              <i class="fa-solid fa-map-location-dot mr-1"></i> Rotalar
+            </a>
+            <div class="dropdown-menu" aria-labelledby="rotalarMenu">
+              <a class="dropdown-item" href="rotalar.html">Tüm Rotalar (15 Şehir)</a>
+              <a class="dropdown-item" href="rotalar.html#tarihi">Tarihi Yerler</a>
+              <a class="dropdown-item" href="rotalar.html#doga">Doğa Rotaları</a>
+              <a class="dropdown-item" href="rotalar.html#gastronomi">Gastronomi</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="rehber.html"><i class="fa-solid fa-book-open mr-1"></i> Gezi Rehberi</a></li>
+          <li class="nav-item"><a class="nav-link" href="iletisim.html"><i class="fa-solid fa-envelope mr-1"></i> İletişim</a></li>
+        </ul>
+        <div class="mt-2 mt-lg-0">
+          <button id="theme-toggle-btn" type="button" class="btn btn-sm" onclick="window.temaDegistir()">
+            <i class="fa-solid fa-moon mr-1"></i> Koyu Tema
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container my-5">
+  <div class="card p-4 p-md-5 shadow-sm mb-5">
+    <h1 class="mb-4" style="color: var(--ana-renk);">Yolculuğumuz ve Amacımız</h1>
+    <p class="lead">
+      Gezgin Defteri, Türkiye'nin dört bir yanındaki tarihi mirası, doğal güzellikleri ve zengin mutfak kültürünü keşfetmek isteyen gezginler için özenle hazırlanmış dijital bir seyahat rehberidir.
+    </p>
+    <p>
+      Seyahat tutkusunu paylaşan bağımsız içerik üreticileri ve keşif meraklıları olarak bir araya geldik; her şehrin kaç günde gezilebileceğini, mutlaka tadılması gereken yöresel yemekleri ve görülmesi gereken noktaları tek bir çatı altında bulabileceğiniz sade ve estetik bir platform oluşturduk.
+    </p>
+    <p class="mb-0">
+      Amacımız, karmaşık ve dağınık gezi yazıları yerine; net, güncel, güvenilir ve göze hitap eden bir deneyim sunarak her yolculuğunuzun daha keyifli ve planlı geçmesine yardımcı olmaktır.
+    </p>
+  </div>
+
+  <!-- Ekibimiz Bölümü (Alt yazılar kaldırıldı, sadece isim ve e-posta var) -->
+  <section class="mb-5">
+    <h2 class="mb-4 pb-2 border-bottom">Ekibimiz</h2>
+    <div class="row">
+      <div class="col-md-4 col-lg mb-3">
+        <div class="card h-100 p-3 text-center shadow-sm">
+          <div class="mb-2" style="font-size: 2.2rem; color: var(--ana-renk);"><i class="fa-solid fa-user-circle"></i></div>
+          <h6 class="font-weight-bold mb-2">Hayrunisa Tikici</h6>
+          <a href="mailto:hayrunisa@gezgindefteri.tr" class="small" style="color: var(--ikincil-renk); word-break: break-all;">
+            <i class="fa-regular fa-envelope mr-1"></i>hayrunisa@gezgindefteri.tr
+          </a>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg mb-3">
+        <div class="card h-100 p-3 text-center shadow-sm">
+          <div class="mb-2" style="font-size: 2.2rem; color: var(--ikincil-renk);"><i class="fa-solid fa-user-circle"></i></div>
+          <h6 class="font-weight-bold mb-2">Bera Nur Tursun</h6>
+          <a href="mailto:beranur@gezgindefteri.tr" class="small" style="color: var(--ikincil-renk); word-break: break-all;">
+            <i class="fa-regular fa-envelope mr-1"></i>beranur@gezgindefteri.tr
+          </a>
+        </div>
+      </div>
+      <div class="col-md-4 col-lg mb-3">
+        <div class="card h-100 p-3 text-center shadow-sm">
+          <div class="mb-2" style="font-size: 2.2rem; color: var(--vurgu-renk);"><i class="fa-solid fa-user-circle"></i></div>
+          <h6 class="font-weight-bold mb-2">Şeymanur Eke</h6>
+          <a href="mailto:seymanur@gezgindefteri.tr" class="small" style="color: var(--ikincil-renk); word-break: break-all;">
+            <i class="fa-regular fa-envelope mr-1"></i>seymanur@gezgindefteri.tr
+          </a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg mb-3">
+        <div class="card h-100 p-3 text-center shadow-sm">
+          <div class="mb-2" style="font-size: 2.2rem; color: var(--ana-renk);"><i class="fa-solid fa-user-circle"></i></div>
+          <h6 class="font-weight-bold mb-2">Saliha Binici</h6>
+          <a href="mailto:saliha@gezgindefteri.tr" class="small" style="color: var(--ikincil-renk); word-break: break-all;">
+            <i class="fa-regular fa-envelope mr-1"></i>saliha@gezgindefteri.tr
+          </a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg mb-3">
+        <div class="card h-100 p-3 text-center shadow-sm">
+          <div class="mb-2" style="font-size: 2.2rem; color: var(--ikincil-renk);"><i class="fa-solid fa-user-circle"></i></div>
+          <h6 class="font-weight-bold mb-2">Sümeyye Sel</h6>
+          <a href="mailto:sumeyye@gezgindefteri.tr" class="small" style="color: var(--ikincil-renk); word-break: break-all;">
+            <i class="fa-regular fa-envelope mr-1"></i>sumeyye@gezgindefteri.tr
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mb-4 pb-2 border-bottom">Değerlerimiz</h2>
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 p-4 text-center shadow-sm">
+          <div class="mb-3" style="font-size: 2rem; color: var(--ana-renk);">
+            <i class="fa-solid fa-compass-drafting"></i>
+          </div>
+          <h5 class="font-weight-bold">Planlı İçerik</h5>
+          <p class="text-muted small mb-0">Karmaşadan uzak, doğrudan uygulanabilir ve mantıklı sırayla hazırlanmış gezi rotaları.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 p-4 text-center shadow-sm">
+          <div class="mb-3" style="font-size: 2rem; color: var(--ikincil-renk);">
+            <i class="fa-solid fa-earth-europe"></i>
+          </div>
+          <h5 class="font-weight-bold">Kültürel Miras</h5>
+          <p class="text-muted small mb-0">Tarihi dokuyu, yerel değerleri ve Anadolu'nun köklü mutfak kültürünü ön plana çıkaran seçkiler.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 p-4 text-center shadow-sm">
+          <div class="mb-3" style="font-size: 2rem; color: var(--vurgu-renk);">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h5 class="font-weight-bold">Güvenilir Rehber</h5>
+          <p class="text-muted small mb-0">Tarafsız, güncel ve her gezginin ihtiyacına göre uyarlanabilir pratik bilgiler.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="page-footer" class="text-center">
+  <div class="container">
+    <p class="mb-0">&copy; 2026 Gezgin Defteri | Tüm Hakları Saklıdır.</p>
+  </div>
+</footer>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="js/script.js?v=2"></script>
+<script>
+  window.temaDegistir = function () {
+    var isDark = document.body.classList.toggle("dark-theme");
+    localStorage.setItem("gezginTheme", isDark ? "dark" : "light");
+    var btn = document.getElementById("theme-toggle-btn");
+    if (btn) {
+      btn.innerHTML = isDark
+        ? '<i class="fa-solid fa-sun mr-1"></i> Açık Tema'
+        : '<i class="fa-solid fa-moon mr-1"></i> Koyu Tema';
+    }
+  };
+  if (localStorage.getItem("gezginTheme") === "dark") {
+    document.body.classList.add("dark-theme");
+    var b = document.getElementById("theme-toggle-btn");
+    if (b) b.innerHTML = '<i class="fa-solid fa-sun mr-1"></i> Açık Tema';
+  }
+</script>
+</body>
+</html>
